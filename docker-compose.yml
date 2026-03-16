@@ -1,0 +1,27 @@
+services:
+  translation-service:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Кэш моделей — чтобы не скачивать при каждом перезапуске
+      - model_cache:/app/models
+      - hf_cache:/root/.cache/huggingface
+    environment:
+      - TRANSLATE_CT2_MODEL_PATH=/app/models/nllb-200-distilled-600M-ct2
+      - TRANSLATE_COMPUTE_TYPE=int8
+      - TRANSLATE_DEVICE=cpu
+      - TRANSLATE_INTER_THREADS=4
+      - TRANSLATE_BEAM_SIZE=4
+      - TRANSLATE_MAX_TEXT_LENGTH=5000
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+    restart: unless-stopped
+
+volumes:
+  model_cache:
+  hf_cache:

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "translation-service"
+version = "1.0.0"
+description = "Сервис машинного перевода на базе NLLB-200 + CTranslate2"
+requires-python = ">=3.11"
+dependencies = [
+    "ctranslate2>=4.0.0",
+    "sentencepiece>=0.2.0",
+    "transformers>=4.40.0",
+    "torch>=2.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "prometheus-client>=0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
